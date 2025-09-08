@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ERP Finance Lengkap</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    h2 { background: #f0f0f0; padding: 10px; margin-top: 40px; }
+    form, table { margin-bottom: 30px; width: 100%; max-width: 800px; }
+    label { display: block; margin-top: 10px; font-weight: bold; }
+    input, select, textarea, button { width: 100%; padding: 8px; margin-top: 5px; box-sizing: border-box; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    th { background-color: #eee; }
+  </style>
+</head>
+<body>
+
+<!-- Manajemen Akun -->
+<h2>Manajemen Akun</h2>
+<form>
+  <label>Kode Akun:</label><input type="text" name="kode_akun">
+  <label>Nama Akun:</label><input type="text" name="nama_akun">
+  <label>Jenis Akun:</label>
+  <select name="jenis_akun">
+    <option>Kas</option>
+    <option>Bank</option>
+    <option>Piutang</option>
+    <option>Hutang</option>
+    <option>Akun Umum</option>
+  </select>
+  <label>Saldo Awal:</label><input type="number" name="saldo_awal">
+  <label>Deskripsi:</label><textarea name="deskripsi"></textarea>
+  <button type="submit">Simpan</button>
+</form>
+<table>
+  <tr><th>Kode Akun</th><th>Nama Akun</th><th>Jenis</th><th>Saldo</th><th>Deskripsi</th></tr>
+  <tr><td>101</td><td>Kas Besar</td><td>Kas</td><td>10.000.000</td><td>Saldo kas operasional utama</td></tr>
+</table>
+
+<!-- Jurnal Umum -->
+<h2>Jurnal Umum</h2>
+<form>
+  <label>No. Jurnal:</label><input type="text" name="no_jurnal">
+  <label>Tanggal:</label><input type="date" name="tanggal">
+  <label>Akun Debit:</label><input type="text" name="akun_debit">
+  <label>Jumlah Debit:</label><input type="number" name="debit">
+  <label>Akun Kredit:</label><input type="text" name="akun_kredit">
+  <label>Jumlah Kredit:</label><input type="number" name="kredit">
+  <label>Keterangan:</label><textarea name="keterangan"></textarea>
+  <button type="submit">Catat Jurnal</button>
+</form>
+<table>
+  <tr><th>No. Jurnal</th><th>Tanggal</th><th>Debit</th><th>Kredit</th><th>Keterangan</th></tr>
+  <tr><td>JRN001</td><td>2025-06-01</td><td>Kas - 5.000.000</td><td>Penjualan - 5.000.000</td><td>Pembayaran dari pelanggan</td></tr>
+</table>
+
+<!-- Buku Besar -->
+<h2>Buku Besar</h2>
+<table>
+  <tr><th>Tanggal</th><th>Akun</th><th>Ref</th><th>Debit</th><th>Kredit</th><th>Saldo</th></tr>
+  <tr><td>2025-06-01</td><td>Kas</td><td>JRN001</td><td>5.000.000</td><td>-</td><td>15.000.000</td></tr>
+</table>
+
+<!-- Transaksi Keuangan: Penerimaan, Pengeluaran, Transfer -->
+<h2>Transaksi Penerimaan</h2>
+<form>
+  <label>Tanggal:</label><input type="date" name="tanggal">
+  <label>Sumber Dana:</label><input type="text" name="dari">
+  <label>Jumlah:</label><input type="number" name="jumlah">
+  <label>Metode Pembayaran:</label><input type="text" name="metode">
+  <label>Keterangan:</label><textarea name="keterangan"></textarea>
+  <button type="submit">Simpan</button>
+</form>
+<table>
+  <tr><th>Tanggal</th><th>Sumber</th><th>Jumlah</th><th>Metode</th><th>Keterangan</th></tr>
+</table>
+
+<h2>Transaksi Pengeluaran</h2>
+<form>
+  <label>Tanggal:</label><input type="date" name="tanggal">
+  <label>Tujuan:</label><input type="text" name="untuk">
+  <label>Jumlah:</label><input type="number" name="jumlah">
+  <label>Metode Pembayaran:</label><input type="text" name="metode">
+  <label>Keterangan:</label><textarea name="keterangan"></textarea>
+  <button type="submit">Simpan</button>
+</form>
+<table>
+  <tr><th>Tanggal</th><th>Tujuan</th><th>Jumlah</th><th>Metode</th><th>Keterangan</th></tr>
+</table>
+
+<h2>Transfer Antar Akun</h2>
+<form>
+  <label>Tanggal:</label><input type="date" name="tanggal">
+  <label>Dari Akun:</label><input type="text" name="akun_dari">
+  <label>Ke Akun:</label><input type="text" name="akun_ke">
+  <label>Jumlah:</label><input type="number" name="jumlah">
+  <label>Keterangan:</label><textarea name="keterangan"></textarea>
+  <button type="submit">Transfer</button>
+</form>
+<table>
+  <tr><th>Tanggal</th><th>Dari Akun</th><th>Ke Akun</th><th>Jumlah</th><th>Keterangan</th></tr>
+</table>
+
+<!-- Invoice & Pembayaran -->
+<h2>Pembuatan Invoice</h2>
+<form>
+  <label>No. Invoice:</label><input type="text" name="invoice_no">
+  <label>Customer:</label><input type="text" name="customer">
+  <label>Tanggal:</label><input type="date" name="tanggal">
+  <label>Jumlah:</label><input type="number" name="jumlah">
+  <label>Deskripsi:</label><textarea name="deskripsi"></textarea>
+  <button type="submit">Buat Invoice</button>
+</form>
+<table>
+  <tr><th>No. Invoice</th><th>Customer</th><th>Tanggal</th><th>Jumlah</th><th>Deskripsi</th></tr>
+</table>
+
+<h2>Konfirmasi Pembayaran</h2>
+<form>
+  <label>Nomor Invoice:</label><input type="text" name="invoice_id">
+  <label>Tanggal Bayar:</label><input type="date" name="tanggal_bayar">
+  <label>Jumlah Dibayar:</label><input type="number" name="jumlah_bayar">
+  <button type="submit">Konfirmasi</button>
+</form>
+<table>
+  <tr><th>No. Invoice</th><th>Tanggal Bayar</th><th>Jumlah Dibayar</th></tr>
+</table>
+
+<!-- Anggaran -->
+<h2>Perencanaan Anggaran</h2>
+<form>
+  <label>Departemen:</label><input type="text" name="departemen">
+  <label>Periode:</label><input type="month" name="periode">
+  <label>Jumlah Anggaran:</label><input type="number" name="jumlah">
+  <label>Keterangan:</label><textarea name="keterangan"></textarea>
+  <button type="submit">Simpan Rencana</button>
+</form>
+
+<h2>Realisasi Anggaran</h2>
+<table>
+  <tr><th>Departemen</th><th>Periode</th><th>Anggaran</th><th>Realisasi</th><th>Selisih</th></tr>
+  <tr><td>Marketing</td><td>2025-06</td><td>20.000.000</td><td>18.000.000</td><td>2.000.000</td></tr>
+</table>
+
+<!-- Laporan Keuangan -->
+<h2>Laporan Neraca</h2>
+<table>
+  <tr><th>Keterangan</th><th>Jumlah</th></tr>
+  <tr><td>Total Aset</td><td>100.000.000</td></tr>
+  <tr><td>Total Kewajiban</td><td>40.000.000</td></tr>
+  <tr><td>Ekuitas</td><td>60.000.000</td></tr>
+</table>
+
+<h2>Laporan Laba Rugi</h2>
+<table>
+  <tr><th>Keterangan</th><th>Jumlah</th></tr>
+  <tr><td>Total Pendapatan</td><td>80.000.000</td></tr>
+  <tr><td>Total Beban</td><td>45.000.000</td></tr>
+  <tr><td>Laba Bersih</td><td>35.000.000</td></tr>
+</table>
+
+<h2>Laporan Arus Kas</h2>
+<table>
+  <tr><th>Jenis Arus Kas</th><th>Jumlah</th></tr>
+  <tr><td>Operasional</td><td>20.000.000</td></tr>
+  <tr><td>Investasi</td><td>-5.000.000</td></tr>
+  <tr><td>Pendanaan</td><td>10.000.000</td></tr>
+</table>
+
+<!-- Pajak -->
+<h2>Perhitungan PPN</h2>
+<form>
+  <label>Nilai Transaksi (DPP):</label><input type="number" name="nilai_transaksi">
+  <label>PPN (%):</label><input type="number" name="ppn" value="11">
+  <button type="submit">Hitung</button>
+</form>
+
+<h2>Perhitungan PPh</h2>
+<form>
+  <label>Penghasilan Bruto:</label><input type="number" name="bruto">
+  <label>Potongan:</label><input type="number" name="potongan">
+  <label>Tarif PPh (%):</label><input type="number" name="tarif" value="5">
+  <button type="submit">Hitung</button>
+</form>
+
+<h2>Form e-Faktur</h2>
+<form>
+  <label>Nomor Faktur:</label><input type="text" name="no_faktur">
+  <label>NPWP Customer:</label><input type="text" name="npwp">
+  <label>Jumlah DPP:</label><input type="number" name="dpp">
+  <label>PPN:</label><input type="number" name="ppn">
+  <button type="submit">Kirim e-Faktur</button>
+</form>
+
+</body>
+</html>

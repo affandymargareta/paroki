@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ERP Lengkap: Finance, HR, Marketing, Sales, Operations</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    h2 { background: #f0f0f0; padding: 10px; margin-top: 40px; }
+    form, table { margin-bottom: 30px; width: 100%; max-width: 800px; }
+    label { display: block; margin-top: 10px; font-weight: bold; }
+    input, select, textarea, button { width: 100%; padding: 8px; margin-top: 5px; box-sizing: border-box; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    th { background-color: #eee; }
+  </style>
+</head>
+<body>
+
+<!-- Modul Operations -->
+<h2>Inventory Management</h2>
+<form>
+  <label>Kode Barang:</label><input type="text" name="kode_barang">
+  <label>Nama Barang:</label><input type="text" name="nama_barang">
+  <label>Gudang:</label><input type="text" name="gudang">
+  <label>Stok Awal:</label><input type="number" name="stok_awal">
+  <label>Barang Masuk:</label><input type="number" name="masuk">
+  <label>Barang Keluar:</label><input type="number" name="keluar">
+  <button type="submit">Update Stok</button>
+</form>
+<table>
+  <tr><th>Kode</th><th>Nama</th><th>Gudang</th><th>Masuk</th><th>Keluar</th><th>Stok Akhir</th></tr>
+</table>
+
+<h2>Procurement (Pembelian)</h2>
+<form>
+  <label>No. Permintaan:</label><input type="text" name="no_permintaan">
+  <label>Tanggal:</label><input type="date" name="tanggal">
+  <label>Nama Barang:</label><input type="text" name="barang">
+  <label>Jumlah:</label><input type="number" name="jumlah">
+  <label>Supplier:</label><input type="text" name="supplier">
+  <label>Status:</label>
+  <select name="status">
+    <option>Diminta</option>
+    <option>Disetujui</option>
+    <option>Dipesan</option>
+    <option>Diterima</option>
+  </select>
+  <button type="submit">Simpan Permintaan</button>
+</form>
+<table>
+  <tr><th>No. Permintaan</th><th>Tanggal</th><th>Barang</th><th>Jumlah</th><th>Supplier</th><th>Status</th></tr>
+</table>
+
+<h2>Produksi (Manufaktur)</h2>
+<form>
+  <label>No. Work Order:</label><input type="text" name="no_wo">
+  <label>Produk:</label><input type="text" name="produk">
+  <label>BOM (Bill of Materials):</label><textarea name="bom"></textarea>
+  <label>Tanggal Mulai:</label><input type="date" name="mulai">
+  <label>Tanggal Selesai:</label><input type="date" name="selesai">
+  <label>Status Produksi:</label>
+  <select name="status">
+    <option>Direncanakan</option>
+    <option>Berjalan</option>
+    <option>Selesai</option>
+  </select>
+  <button type="submit">Proses Produksi</button>
+</form>
+<table>
+  <tr><th>WO</th><th>Produk</th><th>BOM</th><th>Mulai</th><th>Selesai</th><th>Status</th></tr>
+</table>
+
+<h2>Service Delivery (Jasa)</h2>
+<form>
+  <label>Nama Layanan:</label><input type="text" name="layanan">
+  <label>Client:</label><input type="text" name="client">
+  <label>SLA (Service Level Agreement):</label><input type="text" name="sla">
+  <label>Jadwal:</label><input type="datetime-local" name="jadwal">
+  <label>Status:</label>
+  <select name="status">
+    <option>Dijadwalkan</option>
+    <option>Berjalan</option>
+    <option>Selesai</option>
+  </select>
+  <button type="submit">Update Layanan</button>
+</form>
+<table>
+  <tr><th>Layanan</th><th>Client</th><th>SLA</th><th>Jadwal</th><th>Status</th></tr>
+</table>
+
+<h2>Fleet Management</h2>
+<form>
+  <label>No. Kendaraan:</label><input type="text" name="no_kendaraan">
+  <label>Jenis:</label><input type="text" name="jenis">
+  <label>Status:</label>
+  <select name="status">
+    <option>Aktif</option>
+    <option>Dalam Servis</option>
+    <option>Rusak</option>
+  </select>
+  <label>Jadwal Servis:</label><input type="date" name="servis">
+  <label>Catatan:</label><textarea name="catatan"></textarea>
+  <button type="submit">Simpan Kendaraan</button>
+</form>
+<table>
+  <tr><th>No. Kendaraan</th><th>Jenis</th><th>Status</th><th>Servis</th><th>Catatan</th></tr>
+</table>
+
+</body>
+</html>

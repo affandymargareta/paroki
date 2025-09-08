@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ERP Lengkap: Finance, HR, Marketing, Sales, Operations, IT</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    h2 { background: #f0f0f0; padding: 10px; margin-top: 40px; }
+    form, table { margin-bottom: 30px; width: 100%; max-width: 800px; }
+    label { display: block; margin-top: 10px; font-weight: bold; }
+    input, select, textarea, button { width: 100%; padding: 8px; margin-top: 5px; box-sizing: border-box; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    th { background-color: #eee; }
+  </style>
+</head>
+<body>
+
+<!-- Modul IT -->
+<h2>Asset IT Management</h2>
+<form>
+  <label>Nama Aset:</label><input type="text" name="nama">
+  <label>Tipe Aset:</label>
+  <select name="tipe">
+    <option>Laptop</option>
+    <option>Server</option>
+    <option>Software</option>
+  </select>
+  <label>Spesifikasi / Lisensi:</label><textarea name="spesifikasi"></textarea>
+  <label>Lokasi:</label><input type="text" name="lokasi">
+  <label>Status:</label>
+  <select name="status">
+    <option>Aktif</option>
+    <option>Dipinjam</option>
+    <option>Servis</option>
+  </select>
+  <button type="submit">Simpan Aset</button>
+</form>
+<table>
+  <tr><th>Nama</th><th>Tipe</th><th>Spesifikasi</th><th>Lokasi</th><th>Status</th></tr>
+</table>
+
+<h2>Access Control & Security</h2>
+<form>
+  <label>NIK Karyawan:</label><input type="text" name="nik">
+  <label>Nama:</label><input type="text" name="nama">
+  <label>Role Akses:</label>
+  <select name="akses">
+    <option>User</option>
+    <option>Manager</option>
+    <option>Admin</option>
+    <option>Superadmin</option>
+  </select>
+  <label>Status Akses:</label>
+  <select name="status">
+    <option>Aktif</option>
+    <option>Nonaktif</option>
+  </select>
+  <button type="submit">Update Akses</button>
+</form>
+<table>
+  <tr><th>NIK</th><th>Nama</th><th>Role</th><th>Status</th></tr>
+</table>
+
+<h2>Helpdesk & Support</h2>
+<form>
+  <label>ID Tiket:</label><input type="text" name="tiket">
+  <label>Karyawan:</label><input type="text" name="karyawan">
+  <label>Masalah:</label><textarea name="masalah"></textarea>
+  <label>Prioritas:</label>
+  <select name="prioritas">
+    <option>Rendah</option>
+    <option>Sedang</option>
+    <option>Tinggi</option>
+  </select>
+  <label>Status:</label>
+  <select name="status">
+    <option>Open</option>
+    <option>In Progress</option>
+    <option>Selesai</option>
+  </select>
+  <button type="submit">Buat Tiket</button>
+</form>
+<table>
+  <tr><th>ID</th><th>Karyawan</th><th>Masalah</th><th>Prioritas</th><th>Status</th></tr>
+</table>
+
+<h2>Project Management</h2>
+<form>
+  <label>Nama Proyek:</label><input type="text" name="proyek">
+  <label>Sprint/Tugas:</label><textarea name="sprint"></textarea>
+  <label>Penanggung Jawab:</label><input type="text" name="pj">
+  <label>Deadline:</label><input type="date" name="deadline">
+  <label>Status:</label>
+  <select name="status">
+    <option>Planned</option>
+    <option>Ongoing</option>
+    <option>Completed</option>
+  </select>
+  <button type="submit">Simpan Proyek</button>
+</form>
+<table>
+  <tr><th>Proyek</th><th>Sprint</th><th>Penanggung Jawab</th><th>Deadline</th><th>Status</th></tr>
+</table>
+
+<h2>System Monitoring</h2>
+<form>
+  <label>Nama Server / Aplikasi:</label><input type="text" name="server">
+  <label>Log Terakhir:</label><textarea name="log"></textarea>
+  <label>Uptime (jam):</label><input type="number" name="uptime">
+  <label>Jadwal Backup Otomatis:</label><input type="datetime-local" name="backup">
+  <button type="submit">Simpan Monitoring</button>
+</form>
+<table>
+  <tr><th>Server/Aplikasi</th><th>Log Terakhir</th><th>Uptime</th><th>Backup</th></tr>
+</table>
+
+</body>
+</html>

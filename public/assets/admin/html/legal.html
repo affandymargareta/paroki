@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ERP Lengkap: Finance, HR, Marketing, Sales, Operations, IT, Legal</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    h2 { background: #f0f0f0; padding: 10px; margin-top: 40px; }
+    form, table { margin-bottom: 30px; width: 100%; max-width: 800px; }
+    label { display: block; margin-top: 10px; font-weight: bold; }
+    input, select, textarea, button { width: 100%; padding: 8px; margin-top: 5px; box-sizing: border-box; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    th { background-color: #eee; }
+  </style>
+</head>
+<body>
+
+<!-- Modul Legal -->
+<h2>Dokumen Hukum</h2>
+<form>
+  <label>Jenis Dokumen:</label>
+  <select name="jenis_dokumen">
+    <option>Kontrak Kerja</option>
+    <option>MoU</option>
+    <option>PKS</option>
+  </select>
+  <label>Nomor Dokumen:</label><input type="text" name="nomor">
+  <label>Pihak Terkait:</label><input type="text" name="pihak">
+  <label>Tanggal Berlaku:</label><input type="date" name="berlaku">
+  <label>Isi Ringkasan:</label><textarea name="ringkasan"></textarea>
+  <button type="submit">Simpan Dokumen</button>
+</form>
+<table>
+  <tr><th>Jenis</th><th>Nomor</th><th>Pihak</th><th>Berlaku</th><th>Ringkasan</th></tr>
+</table>
+
+<h2>Pengelolaan Izin & Sertifikat</h2>
+<form>
+  <label>Jenis Izin/Sertifikat:</label>
+  <select name="jenis">
+    <option>SIUP</option>
+    <option>TDP</option>
+    <option>Hak Paten</option>
+  </select>
+  <label>Nomor:</label><input type="text" name="nomor">
+  <label>Tanggal Terbit:</label><input type="date" name="terbit">
+  <label>Tanggal Kadaluarsa:</label><input type="date" name="expired">
+  <label>Status:</label>
+  <select name="status">
+    <option>Aktif</option>
+    <option>Perlu Diperpanjang</option>
+    <option>Kadaluwarsa</option>
+  </select>
+  <button type="submit">Simpan Data</button>
+</form>
+<table>
+  <tr><th>Jenis</th><th>Nomor</th><th>Terbit</th><th>Expired</th><th>Status</th></tr>
+</table>
+
+<h2>Litigasi & Perselisihan</h2>
+<form>
+  <label>Judul Kasus:</label><input type="text" name="judul">
+  <label>Pihak Terkait:</label><input type="text" name="pihak">
+  <label>Jenis:</label>
+  <select name="jenis">
+    <option>Internal</option>
+    <option>Eksternal</option>
+  </select>
+  <label>Ringkasan Kasus:</label><textarea name="ringkasan"></textarea>
+  <label>Status:</label>
+  <select name="status">
+    <option>Berlangsung</option>
+    <option>Selesai</option>
+  </select>
+  <button type="submit">Catat Kasus</button>
+</form>
+<table>
+  <tr><th>Judul</th><th>Pihak</th><th>Jenis</th><th>Ringkasan</th><th>Status</th></tr>
+</table>
+
+<h2>Compliance</h2>
+<form>
+  <label>Jenis Audit:</label><input type="text" name="jenis_audit">
+  <label>Tanggal:</label><input type="date" name="tanggal">
+  <label>Auditor:</label><input type="text" name="auditor">
+  <label>Temuan & Rekomendasi:</label><textarea name="temuan"></textarea>
+  <button type="submit">Catat Audit</button>
+</form>
+<table>
+  <tr><th>Jenis Audit</th><th>Tanggal</th><th>Auditor</th><th>Temuan</th></tr>
+</table>
+
+<h2>Vendor & Kontrak Customer</h2>
+<form>
+  <label>Nama Vendor/Customer:</label><input type="text" name="nama">
+  <label>Jenis Kontrak:</label>
+  <select name="jenis">
+    <option>Pembelian</option>
+    <option>Penjualan</option>
+  </select>
+  <label>Nomor Kontrak:</label><input type="text" name="nomor">
+  <label>Tanggal Efektif:</label><input type="date" name="tanggal">
+  <label>Ringkasan:</label><textarea name="ringkasan"></textarea>
+  <button type="submit">Simpan Kontrak</button>
+</form>
+<table>
+  <tr><th>Nama</th><th>Jenis</th><th>Nomor</th><th>Efektif</th><th>Ringkasan</th></tr>
+</table>
+
+</body>
+</html>

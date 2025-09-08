@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ERP Finance, HR & Marketing Lengkap</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    h2 { background: #f0f0f0; padding: 10px; margin-top: 40px; }
+    form, table { margin-bottom: 30px; width: 100%; max-width: 800px; }
+    label { display: block; margin-top: 10px; font-weight: bold; }
+    input, select, textarea, button { width: 100%; padding: 8px; margin-top: 5px; box-sizing: border-box; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    th { background-color: #eee; }
+  </style>
+</head>
+<body>
+
+<!-- Modul Marketing -->
+<h2>Campaign Management</h2>
+<form>
+  <label>Nama Campaign:</label><input type="text" name="nama_campaign">
+  <label>Jenis Campaign:</label>
+  <select name="jenis_campaign">
+    <option>Email</option>
+    <option>SMS</option>
+    <option>Iklan Digital</option>
+    <option>Promosi Event</option>
+  </select>
+  <label>Target Audiens:</label><input type="text" name="target">
+  <label>Tanggal Mulai:</label><input type="date" name="start">
+  <label>Tanggal Selesai:</label><input type="date" name="end">
+  <label>Konten:</label><textarea name="konten"></textarea>
+  <button type="submit">Kirim Campaign</button>
+</form>
+<table>
+  <tr><th>Nama</th><th>Jenis</th><th>Target</th><th>Mulai</th><th>Selesai</th><th>Konten</th></tr>
+</table>
+
+<h2>Lead Management</h2>
+<form>
+  <label>Nama Lead:</label><input type="text" name="nama_lead">
+  <label>Kontak:</label><input type="text" name="kontak">
+  <label>Sumber:</label><input type="text" name="sumber">
+  <label>Status Kualifikasi:</label>
+  <select name="kualifikasi">
+    <option>Baru</option>
+    <option>Prospek</option>
+    <option>Hot</option>
+    <option>Tidak Layak</option>
+  </select>
+  <label>Lead Scoring (1-100):</label><input type="number" name="score">
+  <button type="submit">Simpan Lead</button>
+</form>
+<table>
+  <tr><th>Nama</th><th>Kontak</th><th>Sumber</th><th>Kualifikasi</th><th>Score</th></tr>
+</table>
+
+<h2>Customer Segmentation</h2>
+<form>
+  <label>Nama Segmentasi:</label><input type="text" name="segmentasi">
+  <label>Umur:</label><input type="text" name="umur">
+  <label>Lokasi:</label><input type="text" name="lokasi">
+  <label>Perilaku:</label><input type="text" name="perilaku">
+  <button type="submit">Simpan Segmentasi</button>
+</form>
+<table>
+  <tr><th>Segmentasi</th><th>Umur</th><th>Lokasi</th><th>Perilaku</th></tr>
+</table>
+
+<h2>Social Media Integration</h2>
+<form>
+  <label>Platform:</label>
+  <select name="platform">
+    <option>Instagram</option>
+    <option>Facebook</option>
+    <option>Twitter</option>
+    <option>LinkedIn</option>
+  </select>
+  <label>Waktu Posting:</label><input type="datetime-local" name="waktu">
+  <label>Konten:</label><textarea name="konten"></textarea>
+  <button type="submit">Jadwalkan Posting</button>
+</form>
+<table>
+  <tr><th>Platform</th><th>Waktu</th><th>Konten</th></tr>
+</table>
+
+<h2>Analytics & Reporting</h2>
+<form>
+  <label>Nama Campaign:</label><input type="text" name="campaign">
+  <label>Click Through Rate (CTR %):</label><input type="number" name="ctr">
+  <label>Return on Ad Spend (ROAS):</label><input type="number" name="roas">
+  <label>Engagement Rate (%):</label><input type="number" name="engagement">
+  <button type="submit">Simpan Laporan</button>
+</form>
+<table>
+  <tr><th>Campaign</th><th>CTR</th><th>ROAS</th><th>Engagement</th></tr>
+</table>
+
+</body>
+</html>

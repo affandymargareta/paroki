@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Form HTML + CSS Responsif</title>
+  <style>
+    :root {
+      --bg: #f7fafc;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #2563eb;
+      --ring: rgba(37, 99, 235, 0.25);
+      --border: #e5e7eb;
+      --dash: #cbd5e1;
+      --error: #dc2626;
+      --success: #16a34a;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background: linear-gradient(180deg, var(--bg), #eef2f7);
+      color: var(--text);
+    }
+
+    .wrapper {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(16px, 3vw, 32px);
+    }
+
+    .card {
+      width: min(100%, 980px);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(2, 6, 23, 0.06);
+      overflow: hidden;
+    }
+
+    .header {
+      padding: 22px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, #ffffff, #fafafa);
+    }
+
+    .title {
+      font-size: clamp(18px, 2.4vw, 24px);
+      margin: 0;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      margin: 2px 0 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .form {
+      padding: clamp(18px, 3.2vw, 28px);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    /* Responsive 2 kolom untuk layar lebar */
+    @media (min-width: 860px) {
+      .form {
+        grid-template-columns: 1fr 1fr;
+      }
+      .span-2 { grid-column: span 2; }
+    }
+
+    .section {
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: #fff;
+    }
+
+    .section-title {
+      margin: 0 0 12px 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: 1fr 1fr; }
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 6px;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .req { color: var(--primary); margin-left: 4px; }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="password"],
+    input[type="date"],
+    input[type="number"],
+    input[type="url"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      font-size: 14px;
+      outline: none;
+      transition: box-shadow .15s ease, border-color .15s ease, transform .08s ease;
+    }
+
+    textarea { min-height: 110px; resize: vertical; }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 6px var(--ring);
+    }
+
+    input:invalid[required],
+    select:invalid[required] {
+      border-color: var(--error);
+    }
+
+    .help { font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+    .inline {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .radio, .check {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border: 1px dashed var(--dash);
+      border-radius: 12px;
+      background: #f9fafb;
+    }
+
+    .dropzone {
+      border: 2px dashed var(--dash);
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+      background: linear-gradient(180deg, #ffffff, #fafafa);
+    }
+
+    .range-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      justify-content: flex-end;
+      padding: 16px 24px 24px;
+      border-top: 1px solid var(--border);
+      background: linear-gradient(180deg, #fff, #fafafa);
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform .08s ease, box-shadow .15s ease, background .15s ease;
+      background: #fff;
+    }
+
+    .btn:active { transform: translateY(1px); }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 10px 18px rgba(37, 99, 235, 0.28);
+    }
+
+    .btn-primary:hover { filter: brightness(1.05); }
+    .btn-outline:hover { background: #f3f4f6; }
+
+    .notice {
+      display: none;
+      margin: 0 24px 18px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px dashed var(--dash);
+      background: #f0fdf4;
+      color: var(--success);
+      font-size: 14px;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 12px 16px 22px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <form class="card" action="#" method="post" novalidate>
+      <div class="header">
+        <div>
+          <h1 class="title">Form Internal Paroki</h1>
+          <!-- <p class="subtitle">Contoh form HTML + CSS responsif, rapi, dan mudah diubah.</p> -->
+        </div>
+      </div>
+
+      <div class="form">
+        <!-- Data Pribadi -->
+        <section class="section span-2">
+          <h2 class="section-title">Data Pendaftaran Gema</h2>
+          <div class="">
+          <div class="form-group">
+                <label>Nama Lengkap</label>
+                <input type="text" name="" id="" class="form-control">
+            </div>
+            <div class="form-group">
+                <label>No Telpone / No Handphone</label>
+                <input type="text" name="" id="" class="form-control">
+            </div>
+            <div class="form-group">
+                <label>Sarana Prasarana Gereja</label>
+                <select name="tipe" id="" class="form-control">
+                    <option value="PPh21">Dekorasi</option>
+                    <option value="PPh23">Peralatan / Perlengkapan</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Tanggal  Mulai</label>
+                <input type="date" name="" id="" class="form-control">
+            </div>
+            <div class="form-group">
+                <label>Tanggal  Akhir</label>
+                <input type="date" name="" id="" class="form-control">
+            </div>
+            <div class="form-group">
+                <label>Jumlah Transfer</label>
+                <input type="text" name="" id="" class="form-control">
+            </div>
+             <div class="form-group">
+                <label>Bukti Transfer</label>
+                <input type="file" name="" id="" class="form-control">
+            </div>
+           
+          </div>
+        </section>
+
+        <!-- Preferensi -->
+        <!-- <section class="section">
+          <h2 class="section-title">Preferensi</h2>
+          <div class="grid">
+            <div>
+              <label for="kota">Kota</label>
+              <select id="kota" name="kota">
+                <option value="">Pilih kota…</option>
+                <option>Jakarta</option>
+                <option>Bandung</option>
+                <option>Surabaya</option>
+                <option>Medan</option>
+                <option>Makassar</option>
+              </select>
+            </div>
+            <div>
+              <label>Jenis Kelamin</label>
+              <div class="inline">
+                <label class="radio"><input type="radio" name="gender" value="pria"> Pria</label>
+                <label class="radio"><input type="radio" name="gender" value="wanita"> Wanita</label>
+                <label class="radio"><input type="radio" name="gender" value="lainnya"> Lainnya</label>
+              </div>
+            </div>
+            <div>
+              <label>Hobi</label>
+              <div class="inline">
+                <label class="check"><input type="checkbox" name="hobi" value="membaca"> Membaca</label>
+                <label class="check"><input type="checkbox" name="hobi" value="olahraga"> Olahraga</label>
+                <label class="check"><input type="checkbox" name="hobi" value="traveling"> Traveling</label>
+              </div>
+            </div>
+            <div class="range-row">
+              <div>
+                <label for="rentang">Tingkat Kepuasan</label>
+                <input type="range" id="rentang" name="rentang" min="0" max="10" value="7">
+              </div>
+              <output id="rentangOut">7/10</output>
+            </div>
+          </div>
+        </section> -->
+
+        <!-- Informasi Tambahan -->
+        <!-- <section class="section">
+          <h2 class="section-title">Informasi Tambahan</h2>
+          <div class="grid">
+            <div>
+              <label for="tanggal">Tanggal Lahir</label>
+              <input id="tanggal" name="tanggal" type="date" />
+            </div>
+            <div>
+              <label for="website">Website</label>
+              <input id="website" name="website" type="url" placeholder="https://contoh.com" />
+            </div>
+            <div class="span-2">
+              <label for="bio">Bio / Catatan</label>
+              <textarea id="bio" name="bio" placeholder="Ceritakan sedikit tentang Anda…"></textarea>
+            </div>
+            <div class="span-2">
+              <label>Upload Berkas</label>
+              <div class="dropzone">
+                <input id="file" name="file" type="file" style="display:none" />
+                <p><strong>Tarik & letakkan</strong> berkas di sini atau <label for="file" style="color:var(--primary); cursor:pointer; text-decoration:underline">pilih dari perangkat</label></p>
+                <p class="help">Maks. 10MB. Format umum: JPG, PNG, PDF.</p>
+              </div>
+            </div>
+          </div>
+        </section> -->
+      </div>
+
+      <p id="notice" class="notice">Form berhasil diproses. Ini hanya contoh tampilan (tidak terkirim ke server).</p>
+
+      <div class="actions">
+        <!-- <button type="reset" class="btn btn-outline">Reset</button> -->
+        <button type="submit" class="btn btn-primary">Kirim</button>
+      </div>
+
+      <div class="footer-note">© 2025 – Contoh Form. Dibuat dengan HTML + CSS murni, responsif, dan aksesibel.</div>
+    </form>
+  </div>
+
+  <script>
+    // Hanya interaksi kecil agar UX lebih baik (tanpa dependensi, tetap HTML+CSS utama)
+    const form = document.querySelector('form.card');
+    const notice = document.getElementById('notice');
+    const range = document.getElementById('rentang');
+    const out = document.getElementById('rentangOut');
+
+    range?.addEventListener('input', (e) => {
+      out.textContent = `${e.target.value}/10`;
+    });
+
+    form.addEventListener('submit', (e) => {
+      // Demo saja – cegah submit sungguhan
+      e.preventDefault();
+      // Validasi sederhana: password match
+      const pass = document.getElementById('password');
+      const conf = document.getElementById('confirm');
+      if (pass.value && conf.value && pass.value !== conf.value) {
+        alert('Kata sandi dan konfirmasi tidak sama.');
+        conf.focus();
+        return;
+      }
+      notice.style.display = 'block';
+      notice.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  </script>
+</body>
+</html>

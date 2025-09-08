@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ERP Finance & HR Lengkap</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    h2 { background: #f0f0f0; padding: 10px; margin-top: 40px; }
+    form, table { margin-bottom: 30px; width: 100%; max-width: 800px; }
+    label { display: block; margin-top: 10px; font-weight: bold; }
+    input, select, textarea, button { width: 100%; padding: 8px; margin-top: 5px; box-sizing: border-box; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    th { background-color: #eee; }
+  </style>
+</head>
+<body>
+
+<!-- Tambahan Modul HR -->
+<h2>Manajemen Karyawan</h2>
+<form>
+  <label>Nama Lengkap:</label><input type="text" name="nama">
+  <label>NIK:</label><input type="text" name="nik">
+  <label>Jabatan:</label><input type="text" name="jabatan">
+  <label>Tanggal Masuk:</label><input type="date" name="tgl_masuk">
+  <label>Dokumen Legal (KTP, NPWP, BPJS):</label><input type="text" name="dokumen">
+  <button type="submit">Simpan</button>
+</form>
+<table>
+  <tr><th>NIK</th><th>Nama</th><th>Jabatan</th><th>Tanggal Masuk</th><th>Dokumen</th></tr>
+</table>
+
+<h2>Absensi & Cuti</h2>
+<form>
+  <label>NIK:</label><input type="text" name="nik">
+  <label>Tanggal:</label><input type="date" name="tanggal">
+  <label>Status:</label>
+  <select name="status">
+    <option>Hadir</option>
+    <option>Izin</option>
+    <option>Cuti</option>
+    <option>Sakit</option>
+  </select>
+  <label>Keterangan:</label><textarea name="keterangan"></textarea>
+  <button type="submit">Simpan Absensi</button>
+</form>
+<table>
+  <tr><th>NIK</th><th>Tanggal</th><th>Status</th><th>Keterangan</th></tr>
+</table>
+
+<h2>Payroll (Gaji)</h2>
+<form>
+  <label>NIK:</label><input type="text" name="nik">
+  <label>Periode:</label><input type="month" name="periode">
+  <label>Gaji Pokok:</label><input type="number" name="gaji">
+  <label>Tunjangan:</label><input type="number" name="tunjangan">
+  <label>Potongan:</label><input type="number" name="potongan">
+  <label>PPh 21:</label><input type="number" name="pph21">
+  <button type="submit">Proses Gaji</button>
+</form>
+<table>
+  <tr><th>NIK</th><th>Periode</th><th>Gaji Pokok</th><th>Tunjangan</th><th>Potongan</th><th>PPh 21</th><th>Total</th></tr>
+</table>
+
+<h2>Rekrutmen</h2>
+<form>
+  <label>Posisi:</label><input type="text" name="posisi">
+  <label>Deskripsi Pekerjaan:</label><textarea name="deskripsi"></textarea>
+  <label>Deadline:</label><input type="date" name="deadline">
+  <button type="submit">Pasang Lowongan</button>
+</form>
+<table>
+  <tr><th>Posisi</th><th>Deskripsi</th><th>Deadline</th></tr>
+</table>
+
+<h2>Seleksi & Onboarding</h2>
+<form>
+  <label>Nama Pelamar:</label><input type="text" name="nama">
+  <label>Posisi Dilamar:</label><input type="text" name="posisi">
+  <label>Status Seleksi:</label>
+  <select name="status">
+    <option>Seleksi</option>
+    <option>Diterima</option>
+    <option>Ditolak</option>
+  </select>
+  <label>Catatan:</label><textarea name="catatan"></textarea>
+  <button type="submit">Update</button>
+</form>
+<table>
+  <tr><th>Nama</th><th>Posisi</th><th>Status</th><th>Catatan</th></tr>
+</table>
+
+<h2>Performance Management</h2>
+<form>
+  <label>NIK:</label><input type="text" name="nik">
+  <label>Periode:</label><input type="month" name="periode">
+  <label>Nilai KPI:</label><input type="number" name="kpi">
+  <label>Rekomendasi:</label>
+  <select name="rekomendasi">
+    <option>Promosi</option>
+    <option>Dipertahankan</option>
+    <option>Evaluasi</option>
+  </select>
+  <label>Catatan:</label><textarea name="catatan"></textarea>
+  <button type="submit">Simpan</button>
+</form>
+<table>
+  <tr><th>NIK</th><th>Periode</th><th>KPI</th><th>Rekomendasi</th><th>Catatan</th></tr>
+</table>
+
+<h2>Training & Development</h2>
+<form>
+  <label>Judul Pelatihan:</label><input type="text" name="judul">
+  <label>Materi:</label><textarea name="materi"></textarea>
+  <label>Tanggal:</label><input type="date" name="tanggal">
+  <label>Peserta:</label><input type="text" name="peserta">
+  <button type="submit">Jadwalkan</button>
+</form>
+<table>
+  <tr><th>Judul</th><th>Materi</th><th>Tanggal</th><th>Peserta</th></tr>
+</table>
+
+<h2>Employee Self Service (ESS)</h2>
+<form>
+  <label>NIK:</label><input type="text" name="nik">
+  <label>Nomor HP:</label><input type="text" name="hp">
+  <label>Email:</label><input type="email" name="email">
+  <label>Alamat:</label><textarea name="alamat"></textarea>
+  <label>Status Pernikahan:</label>
+  <select name="status">
+    <option>Lajang</option>
+    <option>Menikah</option>
+  </select>
+  <button type="submit">Update Profil</button>
+</form>
+<table>
+  <tr><th>NIK</th><th>Nomor HP</th><th>Email</th><th>Alamat</th><th>Status</th></tr>
+</table>
+
+</body>
+</html>

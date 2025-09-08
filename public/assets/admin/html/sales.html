@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ERP Lengkap: Finance, HR, Marketing, Sales</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    h2 { background: #f0f0f0; padding: 10px; margin-top: 40px; }
+    form, table { margin-bottom: 30px; width: 100%; max-width: 800px; }
+    label { display: block; margin-top: 10px; font-weight: bold; }
+    input, select, textarea, button { width: 100%; padding: 8px; margin-top: 5px; box-sizing: border-box; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    th { background-color: #eee; }
+  </style>
+</head>
+<body>
+
+<!-- Modul Sales -->
+<h2>Quotation & Penawaran</h2>
+<form>
+  <label>No. Penawaran:</label><input type="text" name="no_penawaran">
+  <label>Nama Klien:</label><input type="text" name="klien">
+  <label>Tanggal:</label><input type="date" name="tanggal">
+  <label>Deskripsi Penawaran:</label><textarea name="deskripsi"></textarea>
+  <label>Total Nilai:</label><input type="number" name="nilai">
+  <button type="submit">Kirim Penawaran</button>
+</form>
+<table>
+  <tr><th>No. Penawaran</th><th>Klien</th><th>Tanggal</th><th>Deskripsi</th><th>Nilai</th></tr>
+</table>
+
+<h2>Sales Order (SO)</h2>
+<form>
+  <label>No. SO:</label><input type="text" name="no_so">
+  <label>Referensi Penawaran:</label><input type="text" name="ref_penawaran">
+  <label>Klien:</label><input type="text" name="klien">
+  <label>Tanggal Transaksi:</label><input type="date" name="tanggal">
+  <label>Total:</label><input type="number" name="total">
+  <button type="submit">Buat SO</button>
+</form>
+<table>
+  <tr><th>No. SO</th><th>Referensi</th><th>Klien</th><th>Tanggal</th><th>Total</th></tr>
+</table>
+
+<h2>Customer Relationship Management (CRM)</h2>
+<form>
+  <label>Nama Customer:</label><input type="text" name="nama">
+  <label>Email:</label><input type="email" name="email">
+  <label>Telepon:</label><input type="text" name="telepon">
+  <label>Alamat:</label><textarea name="alamat"></textarea>
+  <label>Catatan Riwayat:</label><textarea name="riwayat"></textarea>
+  <button type="submit">Simpan Kontak</button>
+</form>
+<table>
+  <tr><th>Nama</th><th>Email</th><th>Telepon</th><th>Alamat</th><th>Riwayat</th></tr>
+</table>
+
+<h2>Follow-up Pipeline</h2>
+<form>
+  <label>Nama Prospek:</label><input type="text" name="nama">
+  <label>Kontak:</label><input type="text" name="kontak">
+  <label>Stage:</label>
+  <select name="stage">
+    <option>Kontak Awal</option>
+    <option>Presentasi</option>
+    <option>Negosiasi</option>
+    <option>Deal</option>
+    <option>Gagal</option>
+  </select>
+  <label>Catatan:</label><textarea name="catatan"></textarea>
+  <button type="submit">Update Pipeline</button>
+</form>
+<table>
+  <tr><th>Nama</th><th>Kontak</th><th>Stage</th><th>Catatan</th></tr>
+</table>
+
+<h2>Sales Forecasting</h2>
+<form>
+  <label>Periode:</label><input type="month" name="periode">
+  <label>Jumlah Prospek:</label><input type="number" name="prospek">
+  <label>Estimasi Nilai Penjualan:</label><input type="number" name="nilai_estimasi">
+  <label>Catatan:</label><textarea name="catatan"></textarea>
+  <button type="submit">Simpan Forecast</button>
+</form>
+<table>
+  <tr><th>Periode</th><th>Jumlah Prospek</th><th>Estimasi Nilai</th><th>Catatan</th></tr>
+</table>
+
+</body>
+</html>
